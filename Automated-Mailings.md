@@ -72,7 +72,19 @@ Format: `m h dom mon dow`
 - `max-runs`: Limit total executions (e.g., `1` for one-time events)
 - `required-permission`: Gate delivery to players with specific permissions
 - `commands`: Console commands to execute when mail is claimed
-- `command-items`: Structured console-action bundles (material, name, lore, command list) rendered in the GUI; defined the same way as in regular mail sessions
+- `command-items`: Structured console-action bundles (material, name, lore, command list) rendered in the GUI; defined the same way as in regular mail sessions. Prefer this when you need multiple commands or want players to see a preview item.
+
+```yaml
+# Example command bundle preferred for multiple actions
+command-items:
+  - material: CHEST
+    name: "&6Starter Kit"
+    lore:
+      - "&7Awards multiple perks"
+    commands:
+      - "give %player% minecraft:bread 8"
+      - "xp add %player% 5 levels"
+```
 
 ## Common Fields
 

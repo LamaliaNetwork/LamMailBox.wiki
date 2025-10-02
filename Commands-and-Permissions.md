@@ -117,7 +117,7 @@ Full example:
 ```
 
 **Notes:**
-- Commands in `[brackets]` are executed as console when mail is claimed
+- Commands in `[brackets]` are executed as console when mail is claimed. For anything beyond a single action, prefer building a GUI command item bundle so players can preview and reuse it.
 - Use `%player%` placeholder in commands for dynamic player name
 - Schedule and expire times use format `YYYY:MM:DD:HH:mm`
 - Multiple commands separated by commas: `[command1, command2]`
