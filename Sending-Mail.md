@@ -28,6 +28,20 @@ Learn how to send mail from the GUI or command line, attach items or commands, a
 - **Command bundles**: Add command items in the GUI or via `[command1, command2]` syntax when using `/lmb send`. Commands run as console and accept `%player%`.
 - **Formatting helpers**: The compose GUI lore previews your current receiver/message; use the `message` button to re-open chat input anytime.
 
+### Scenario gallery
+
+| Goal | How to do it |
+|------|--------------|
+| Welcome gift with items | GUI: create mail → add cookies in attachments → send.  
+Command: ``/lmb send Steve &aWelcome back!`` (items handled via GUI session). |
+| Reward multiple winners | ``/lmb send Steve;Alex;Notch &6Congrats on winning!`` |
+| Restarts warning for online players | ``/lmb send allonline &cServer restart in 5 minutes!`` |
+| Persistent announcement for everyone | ``/lmb send all &eNew rules posted at spawn!`` |
+| Timed delivery | ``/lmb send all &6Double XP Weekend! | schedule:2025:10:04:12:00`` |
+| Limited-time offer | ``/lmb send Steve &bFlash sale ends soon! | expire:2025:10:05:23:59`` |
+| Attach console actions | ``/lmb send Steve &aVIP unlocked! | [lp user %player% parent add vip, title %player% title {"text":"Enjoy!","color":"gold"}]`` |
+| Preview command bundles in GUI | From compose screen, click the command block → add a bundle (material + lore + commands) so players can see what they trigger. |
+
 ## Quick Fixes
 
 | Symptom | Fix |

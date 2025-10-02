@@ -36,11 +36,64 @@ daily-reward:
 - **Payloads** reuse normal fields: `items`, `commands`, and `command-items`.
 - **Cron helper**: `0 18 * * *` (daily 18:00), `30 9 * * 1` (Mondays 09:30), `0 0 1 * *` (first of month at midnight).
 
+### Scenario library
+
+```yaml
+# Starter kit with optional permission gate
+starter-kit:
+  enabled: true
+  type: FIRST_JOIN
+  required-permission: "group.member"
+  message: "&aStarter kit unlocked!"
+  items:
+    - "minecraft:stone_sword"
+  commands:
+    - "lp user %player% parent add starter"
+
+# Weekend promo that expires automatically
+weekend-promo:
+  enabled: true
+  type: REPEATING
+  receiver: "all"
+  message: "&6Weekend boost active!"
+  schedule:
+    cron: "0 12 * * 5"   # Fridays at 12:00 server time
+    max-runs: 1           # Fire once per definition
+  expire-days: 3          # Remove after weekend
+
+# Online snapshot for live events
+event-online:
+  enabled: true
+  type: REPEATING
+  receiver: "allonline"
+  message: "&bMini-game starting now!"
+  schedule:
+    cron: "*/30 18-21 * * *"  # Every 30 mins between 18:00-21:59
+
+# Command bundle preview (shows GUI icon before claim)
+monthly-reward:
+  enabled: true
+  type: REPEATING
+  receiver: "all"
+  message: "&dMonthly perks available!"
+  command-items:
+    - material: CHEST
+      name: "&6Perk Bundle"
+      lore:
+        - "&7Click to redeem commands"
+      commands:
+        - "give %player% minecraft:diamond 2"
+        - "xp add %player% 10 levels"
+  schedule:
+    cron: "0 0 1 * *"  # First day of month
+```
+
 ## Manage & Troubleshoot
 
 - ` /lmb mailings ` shows status, next run, and error flags for every entry.
 - Edit `mailings.yml`, then run `/lmbreload` to apply changes and clean stale status records.
 - Storage of execution status lives in `mailing-status.yml` (YAML) or the SQLite database automatically.
+- **Cron precision & catch-up**: LamMailBox uses UNIX-style cron (minute granularity). During normal operation it polls every ~10 seconds and fires any runs that became due. If the server was offline, it replays overdue runs in batches of up to five per tick until caught up; each replay still increments run-count toward any `max-runs` limit.
 
 | Symptom | Fix |
 |---------|-----|
