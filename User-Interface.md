@@ -83,9 +83,6 @@ LamMailBox renders several inventory screens to manage mail. All layouts, materi
 - Scheduling and expiration inputs confirm with `messages.schedule-set` and `messages.expire-set`.
 - Attempting restricted actions triggers `messages.no-permission`.
 
-## Customization Tips
+## Want to Re-skin the GUI?
 
-- All titles, lore, and item materials live in `config.yml` and support color codes.
-- Use decoration entries to provide branding or run console commands (with `%player%`/`%uuid%` placeholders).
-- To hide advanced features from regular staff, rely on the permission-controlled slots described above.
-- After editing `config.yml`, run `/lmbreload` to rebuild every GUI from disk.
+Configuration guidance (materials, lore, hidden slots, decoration commands) now lives in [GUI Customization](GUI-Customization). Refer there when you’re ready to edit `config.yml`.
