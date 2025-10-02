@@ -72,6 +72,7 @@ Format: `m h dom mon dow`
 - `max-runs`: Limit total executions (e.g., `1` for one-time events)
 - `required-permission`: Gate delivery to players with specific permissions
 - `commands`: Console commands to execute when mail is claimed
+- `command-items`: Structured console-action bundles (material, name, lore, command list) rendered in the GUI; defined the same way as in regular mail sessions
 
 ## Common Fields
 
@@ -85,6 +86,7 @@ All mailing types support:
 - `expire-days`: Days until auto-expiration (null = config default)
 - `items`: List of items as namespace IDs (e.g., `minecraft:diamond 1`)
 - `commands`: Console commands executed on claim (supports `%player%` placeholder)
+- `command-items`: Optional list of command bundles; each entry mirrors `command-items` in regular mail (`material`, `name`, `lore`, `commands`)
 
 ## Management
 
