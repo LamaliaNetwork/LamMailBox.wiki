@@ -4,13 +4,12 @@ This page highlights the core settings you are most likely to tweak after instal
 
 ## Core Settings (`config.yml`)
 
-| Setting | Why it matters |
-|---------|----------------|
+| Setting | Why it matters                                                                                                                                             |
+|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `settings.notification.*` | Toggle chat, title, and sound alerts. Set `chat-enabled`, `title-enabled`, `sound`, `volume`, `pitch`, and `join-notification` to match your server style. |
-| `messages.*` / `titles.*` | Customise the text shown in notifications and GUI prompts. LamMailBox supports standard `&` colour codes and `\n` line breaks. |
-| `settings.command-aliases.base` | First value becomes the clickable command suggestion (e.g. `/mail view <id>`). |
-| `settings.permissions` | Map GUI buttons to permission nodes (compose, attachments, delete). Adjust if you want non-ops to craft mail. |
-| `gui.*` sections | Control every inventory title, icon, lore, filler, and command item. For full theming guidance, see [GUI Customization](GUI-Customization). |
+| `messages.*` / `titles.*` | Customise the text shown in notifications and GUI prompts. LamMailBox supports standard `&` colour codes.                                                  |
+| `settings.command-aliases.base` | First value becomes the clickable command suggestion (e.g. `/mail view <id>`).                                                                             |
+| `gui.*` sections | Control every inventory title, icon, lore, filler, and command item. For full theming guidance, see [GUI Customization](GUI-Customization).                |
 
 Tip: run `/lmbreload` after editing to apply changes without restarting.
 

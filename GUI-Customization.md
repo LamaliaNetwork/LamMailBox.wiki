@@ -49,7 +49,7 @@ gui:
 
 - Use `slot` for single-slot items and `slots` for multi-slot layouts.
 - Any item can be hidden by setting `enabled: false`.
-- Decoration entries are non-interactive fillers unless `command` or `commands` are defined.
+- Decoration entries are non-interactive fillers unless `commands` are defined.
 
 ## Enabling or Hiding Elements
 
