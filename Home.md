@@ -2,8 +2,10 @@
 
 LamMailBox is a secure mailbox system for Paper/Folia 1.20+ that lets you deliver items, rich chat messages, and console actions to players even when they are offline.
 
+> Latest release: **v1.5.2**
+
 ## Get Started Quickly
-1. **Install** LamMailBox and [YskLib ≥ 1.6.0](https://github.com/YusakiDev/YskLib/releases) on a Paper/Folia 1.20+ server running Java 21.
+1. **Install** LamMailBox and [YskLib ≥ 1.6.4](https://github.com/YusakiDev/YskLib/releases) on a Paper/Folia 1.20+ server running Java 21.
 2. **Boot the server** once to generate `config.yml`, `mailings.yml`, and `storage.yml`.
 3. **Open the mailbox** with `/lmb` and try sending yourself a test mail from the GUI or `/lmb send <yourname> &aWelcome!`.
 
