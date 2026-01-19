@@ -88,6 +88,35 @@ monthly-reward:
     cron: "0 0 1 * *"  # First day of month
 ```
 
+## Manual Trigger
+
+Want to send a mailing on demand without waiting for its schedule? Use the template command:
+
+```
+/lmb template <mailing_id> [player]
+```
+
+- **Requires**: `lammailbox.admin` permission
+- **mailing_id**: The key from `mailings.yml` (e.g., `welcome-new-players`, `daily-reward`)
+- **player** (optional): Override the mailing's default receiver. If omitted, uses the configured receiver
+- **Tab completion**: Suggests all mailing IDs and online player names
+- **Works with**: All mailing features including items, commands, sender, expire-days, and even disabled mailings
+
+### Examples
+
+```bash
+# Send welcome kit to a specific player
+/lmb template starter-kit Steve
+
+# Send daily reward to all players (uses mailing's receiver)
+/lmb template daily-reward
+
+# Test a disabled mailing before enabling it
+/lmb template weekend-promo Alex
+```
+
+**Use cases**: Testing new mailings, manually rewarding players, re-sending missed FIRST_JOIN kits, or triggering special events outside the normal schedule.
+
 ## Manage & Troubleshoot
 
 - ` /lmb mailings ` shows status, next run, and error flags for every entry.
